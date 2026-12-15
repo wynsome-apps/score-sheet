@@ -35,6 +35,11 @@ const router = createRouter({
       path: '/history',
       name: 'history',
       component: () => import('../views/HistoryView.vue')
+    },
+    {
+      path: '/summary/:id',
+      name: 'summary',
+      component: () => import('../views/SummaryView.vue')
     }
   ]
 })

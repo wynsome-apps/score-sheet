@@ -23,6 +23,10 @@ function quickStart(game) {
   router.push('/play')
 }
 
+function viewResults(game) {
+  router.push({ name: 'summary', params: { id: game.id } })
+}
+
 function resumeGame(game) {
   sessionStore.resumeGame(game)
   router.push('/play')
@@ -47,7 +51,11 @@ function goBack() {
 
     <div v-else class="games-list">
       <div v-for="game in allGames" :key="game.id" class="game-card">
-        <div class="game-info">
+        <div
+            class="game-info"
+            :class="{ clickable: game.isFinished }"
+            @click="game.isFinished && viewResults(game)"
+          >
           <h3>
             {{ game.template.name }}
             <span v-if="!game.isFinished" class="in-progress-badge">In Progress</span>
@@ -63,6 +71,7 @@ function goBack() {
               </span>
             </div>
           </div>
+          <span v-if="game.isFinished" class="results-link">View results ›</span>
         </div>
         <button v-if="game.isFinished" @click="quickStart(game)" class="btn-replay">
           Replay
@@ -167,6 +176,18 @@ function goBack() {
   cursor: pointer;
   white-space: nowrap;
   align-self: center;
+}
+
+.game-info.clickable {
+  cursor: pointer;
+}
+
+.results-link {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-secondary);
 }
 
 .in-progress-badge {

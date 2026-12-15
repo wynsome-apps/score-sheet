@@ -43,8 +43,11 @@ export const useGameSessionStore = defineStore('gameSession', () => {
     saveToLocalStorage()
   }
 
+  // Finish the active game, save it to history, and return its id so the
+  // caller can show the results summary.
   function finishGame() {
-    if (!activeGame.value) return
+    if (!activeGame.value) return null
+    const finishedId = activeGame.value.id
     activeGame.value.isFinished = true
     activeGame.value.endTime = new Date().toISOString()
 
@@ -72,6 +75,7 @@ export const useGameSessionStore = defineStore('gameSession', () => {
 
     activeGame.value = null
     localStorage.removeItem('activeGame')
+    return finishedId
   }
 
   // Persist the current in-progress game into the games list (as unfinished) so

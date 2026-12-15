@@ -186,7 +186,8 @@ async function updateScore(rIdx, pIdx, event) {
 
 function finishGame() {
   if (confirm('Are you sure you want to finish this game?')) {
-    sessionStore.finishGame()
+    const finishedId = sessionStore.finishGame()
+    if (finishedId) router.push({ name: 'summary', params: { id: finishedId } })
   }
 }
 
